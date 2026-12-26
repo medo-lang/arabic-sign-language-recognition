@@ -35,6 +35,8 @@ A PyTorch-based Arabic Sign Language (ArSL) recognition project trained on 100 s
 | `Generate_Keypoint_Arrays.ipynb` | Extracts pose, left-hand, and right-hand `.npy` keypoint arrays from dataset videos using MediaPipe Holistic. |
 | `BiLSTM_3_signers_pytorch.ipynb` | Loads keypoint arrays, trains and evaluates `SignBiLSTM` in PyTorch, plots loss/accuracy & confusion matrices, and exports weights. |
 | `gui.py` | Tkinter GUI to select a video (`.mp4`, `.avi`, `.mov`, `.mkv`) and display the top 3 predicted Arabic signs with confidence scores. |
+| `predict.py` | Inference module exporting `SignBiLSTM`, MediaPipe Holistic landmark helpers, `words`, `device`, and `predict`. |
+| `requirements.txt` | Pinned Python dependencies compatible with MediaPipe Holistic (`0.10.21`). |
 | `KARSL-502_Labels.xlsx` | KArSL-502 gloss labels (`SignID`, `Sign-Arabic`, `Sign-English`). |
 | `Holistic_keypoints_BiLSTM_model_3_signers___Date_Time_2026_12_25__16_40_14___Loss_0.04967792769738783___Accuracy_0.98875.pt` | Saved `SignBiLSTM` `state_dict` checkpoint (`98.875%` test accuracy). |
 | `model_3_signers.pt` | Saved PyTorch model file for the 3-signer model. |
@@ -42,22 +44,20 @@ A PyTorch-based Arabic Sign Language (ArSL) recognition project trained on 100 s
 
 ## Requirements
 
-Core libraries used across the notebooks and GUI:
+Core libraries used across the notebooks and GUI (tested on Python 3.12):
 
-- Python 3.x
 - `torch`
-- `mediapipe`
-- `opencv-python` (`cv2`)
-- `numpy`
-- `pandas`
+- `mediapipe==0.10.21` (provides `mp.solutions.holistic`)
+- `opencv-python==4.11.0.86`
+- `numpy==1.26.4`
+- `pandas==2.2.3`
 - `openpyxl` (for reading `KARSL-502_Labels.xlsx`)
-- `scikit-learn`
-- `matplotlib`, `seaborn`, `tqdm`, `h5py`
+- `scikit-learn`, `matplotlib`, `seaborn`, `tqdm`, `h5py`
 
 Install dependencies:
 
 ```bash
-pip install torch mediapipe opencv-python numpy pandas openpyxl scikit-learn matplotlib seaborn tqdm h5py
+pip install -r requirements.txt
 ```
 
 ## Usage
@@ -72,4 +72,10 @@ pip install torch mediapipe opencv-python numpy pandas openpyxl scikit-learn mat
 python gui.py
 ```
 
-> **Note:** `gui.py` imports `SignBiLSTM`, `device`, `extract_keypoints`, `mediapipe_detection`, `mp_holistic`, `predict`, and `words` from a companion `predict.py` module in the same folder. Make sure `predict.py` is present in the directory alongside `gui.py` and the `.pt` checkpoint before running the GUI.
+On Windows with multiple Python versions installed:
+
+```powershell
+py -3.12 gui.py
+```
+
+Click **اختار فيديو** and select a video file (for example, `skel.mp4`) to view the top 3 predicted Arabic signs with probabilities.
